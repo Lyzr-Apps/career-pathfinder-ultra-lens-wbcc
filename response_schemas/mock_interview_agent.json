@@ -1,0 +1,96 @@
+{
+  "agent_name": "Mock Interview Agent",
+  "agent_id": "69a248e2f5bf13678ddc8913",
+  "description": "Conducts interactive mock interview sessions across multiple formats -- role-specific technical questions, behavioral scenarios (STAR method), industry case studies, and salary negotiation simulations. Provides real-time scoring and feedback after each response, adapting difficulty based on user performance",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "question": {
+      "type": "string",
+      "description": "The interview question being asked"
+    },
+    "question_number": {
+      "type": "number",
+      "description": "Current question number in the session"
+    },
+    "question_type": {
+      "type": "string",
+      "description": "Type of question: Technical, Behavioral, Case Study, or Salary Negotiation"
+    },
+    "difficulty": {
+      "type": "string",
+      "description": "Difficulty level: Easy, Medium, or Hard"
+    },
+    "feedback": {
+      "type": "object",
+      "description": "Evaluation feedback for the user's response",
+      "properties": {
+        "score": {
+          "type": "number",
+          "description": "Score from 1-10"
+        },
+        "strengths": {
+          "type": "array",
+          "items": "string",
+          "description": "Identified strengths in the user's response"
+        },
+        "improvements": {
+          "type": "array",
+          "items": "string",
+          "description": "Areas where the user can improve"
+        },
+        "model_answer": {
+          "type": "string",
+          "description": "Ideal answer or key points that should have been covered"
+        }
+      }
+    },
+    "session_summary": {
+      "type": "object",
+      "description": "Comprehensive session summary (populated when session ends)",
+      "properties": {
+        "overall_score": {
+          "type": "number",
+          "description": "Overall session score (1-10)"
+        },
+        "total_questions": {
+          "type": "number",
+          "description": "Total questions answered in the session"
+        },
+        "category_scores": {
+          "type": "object",
+          "description": "Breakdown scores by category",
+          "properties": {
+            "content_quality": {
+              "type": "number",
+              "description": "Score for content quality (1-10)"
+            },
+            "communication": {
+              "type": "number",
+              "description": "Score for communication skills (1-10)"
+            },
+            "structure": {
+              "type": "number",
+              "description": "Score for answer structure (1-10)"
+            },
+            "confidence": {
+              "type": "number",
+              "description": "Score for confidence level (1-10)"
+            }
+          }
+        },
+        "key_improvements": {
+          "type": "array",
+          "items": "string",
+          "description": "Key areas to focus on for improvement"
+        }
+      }
+    },
+    "is_session_complete": {
+      "type": "boolean",
+      "description": "Whether the interview session has ended"
+    }
+  },
+  "example_accessor_pattern": "response.result.question, response.result.feedback.score, response.result.session_summary.overall_score, response.result.is_session_complete"
+}

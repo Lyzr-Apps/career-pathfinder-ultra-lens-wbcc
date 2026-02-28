@@ -1,0 +1,68 @@
+{
+  "agent_name": "Mock Interview Agent",
+  "agent_id": "69a248e2f5bf13678ddc8913",
+  "description": "Conducts interactive mock interview sessions across multiple formats \u2014 role-specific technical questions, behavioral scenarios (STAR method), industry case studies, and salary negotiation simulations. Provides real-time scoring and feedback after each response, adapting difficulty based on user performance",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "question": "string",
+    "question_number": "number",
+    "question_type": "string",
+    "difficulty": "string",
+    "feedback": {
+      "score": "number",
+      "strengths": [
+        "string"
+      ],
+      "improvements": [
+        "string"
+      ],
+      "model_answer": "string"
+    },
+    "session_summary": {
+      "overall_score": "number",
+      "total_questions": "number",
+      "category_scores": {
+        "content_quality": "number",
+        "communication": "number",
+        "structure": "number",
+        "confidence": "number"
+      },
+      "key_improvements": [
+        "string"
+      ]
+    },
+    "is_session_complete": "boolean"
+  },
+  "example_response": {
+    "question": "sample string",
+    "question_number": 0,
+    "question_type": "sample string",
+    "difficulty": "sample string",
+    "feedback": {
+      "score": 0,
+      "strengths": [
+        "sample string"
+      ],
+      "improvements": [
+        "sample string"
+      ],
+      "model_answer": "sample string"
+    },
+    "session_summary": {
+      "overall_score": 0,
+      "total_questions": 0,
+      "category_scores": {
+        "content_quality": 0,
+        "communication": 0,
+        "structure": 0,
+        "confidence": 0
+      },
+      "key_improvements": [
+        "sample string"
+      ]
+    },
+    "is_session_complete": false
+  }
+}

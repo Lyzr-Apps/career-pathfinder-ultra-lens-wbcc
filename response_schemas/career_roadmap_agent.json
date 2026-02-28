@@ -1,0 +1,87 @@
+{
+  "agent_name": "Career Roadmap Agent",
+  "agent_id": "69a248e2f89af5d059caa2d0",
+  "description": "Analyzes user's skills, experience, education, and target roles to generate a personalized career roadmap with milestones, timelines, and a detailed skill gap analysis with recommended resources for each gap",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "career_summary": {
+      "type": "string",
+      "description": "Overview of the user's current position and analysis relative to their target role"
+    },
+    "recommended_path": {
+      "type": "string",
+      "description": "The recommended career path from current position to target role"
+    },
+    "milestones": {
+      "type": "array",
+      "description": "Timeline milestones with achievements at each stage",
+      "items": {
+        "title": {
+          "type": "string",
+          "description": "Name of the milestone"
+        },
+        "timeframe": {
+          "type": "string",
+          "description": "When this milestone should be reached (e.g., '3 months', '1 year')"
+        },
+        "description": {
+          "type": "string",
+          "description": "What this milestone involves"
+        },
+        "achievements": {
+          "type": "array",
+          "items": "string",
+          "description": "Specific achievements expected at this milestone"
+        }
+      }
+    },
+    "skill_gaps": {
+      "type": "array",
+      "description": "Identified skill gaps with proficiency levels and learning resources",
+      "items": {
+        "skill_name": {
+          "type": "string",
+          "description": "Name of the skill gap"
+        },
+        "current_level": {
+          "type": "number",
+          "description": "Current proficiency level (0-100)"
+        },
+        "required_level": {
+          "type": "number",
+          "description": "Required proficiency level for target role (0-100)"
+        },
+        "priority": {
+          "type": "string",
+          "description": "Priority level: high, medium, or low"
+        },
+        "resources": {
+          "type": "array",
+          "description": "Recommended learning resources",
+          "items": {
+            "name": {
+              "type": "string",
+              "description": "Course or resource name"
+            },
+            "platform": {
+              "type": "string",
+              "description": "Platform where the resource is available"
+            },
+            "duration": {
+              "type": "string",
+              "description": "Estimated time to complete"
+            }
+          }
+        }
+      }
+    },
+    "next_steps": {
+      "type": "array",
+      "items": "string",
+      "description": "Actionable next steps in priority order"
+    }
+  },
+  "example_accessor_pattern": "response.result.career_summary, response.result.milestones[0].title, response.result.skill_gaps[0].resources[0].name"
+}

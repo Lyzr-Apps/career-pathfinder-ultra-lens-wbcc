@@ -1,0 +1,72 @@
+{
+  "agent_name": "Career Roadmap Agent",
+  "agent_id": "69a248e2f89af5d059caa2d0",
+  "description": "Analyzes user's skills, experience, education, and target roles to generate a personalized career roadmap with milestones, timelines, and a detailed skill gap analysis with recommended resources for each gap",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "career_summary": "string",
+    "recommended_path": "string",
+    "milestones": [
+      {
+        "title": "string",
+        "timeframe": "string",
+        "description": "string",
+        "achievements": [
+          "string"
+        ]
+      }
+    ],
+    "skill_gaps": [
+      {
+        "skill_name": "string",
+        "current_level": "number",
+        "required_level": "number",
+        "priority": "string",
+        "resources": [
+          {
+            "name": "string",
+            "platform": "string",
+            "duration": "string"
+          }
+        ]
+      }
+    ],
+    "next_steps": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "career_summary": "sample string",
+    "recommended_path": "sample string",
+    "milestones": [
+      {
+        "title": "sample string",
+        "timeframe": "sample string",
+        "description": "sample string",
+        "achievements": [
+          "sample string"
+        ]
+      }
+    ],
+    "skill_gaps": [
+      {
+        "skill_name": "sample string",
+        "current_level": 0,
+        "required_level": 0,
+        "priority": "sample string",
+        "resources": [
+          {
+            "name": "sample string",
+            "platform": "sample string",
+            "duration": "sample string"
+          }
+        ]
+      }
+    ],
+    "next_steps": [
+      "sample string"
+    ]
+  }
+}

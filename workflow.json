@@ -1,0 +1,54 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "career_roadmap_agent",
+      "type": "Agent",
+      "label": "Career Roadmap Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a248e2f89af5d059caa2d0"
+    },
+    {
+      "id": "mock_interview_agent",
+      "type": "Agent",
+      "label": "Mock Interview Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a248e2f5bf13678ddc8913"
+    },
+    {
+      "id": "output_1",
+      "type": "Output",
+      "label": "Career Roadmap Output",
+      "nodeCategory": "end"
+    },
+    {
+      "id": "output_2",
+      "type": "Output",
+      "label": "Interview Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "career_roadmap_agent"
+    },
+    {
+      "source": "input_node",
+      "target": "mock_interview_agent"
+    },
+    {
+      "source": "career_roadmap_agent",
+      "target": "output_1"
+    },
+    {
+      "source": "mock_interview_agent",
+      "target": "output_2"
+    }
+  ]
+}
